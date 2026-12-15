@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-949-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic9491",
+  "ontologySha256": "56ae38df0feccd9f0ba0a1645ae14372bc7d6bc8dcb45941595c4b49024d5048",
+  "ontologyMetadataSha256": "cccee0607a0d079d075f865b6a8cefb94c8d67afdd31b2328a9d86ace4ff6d30",
+  "sdkTreeSha256": "6983fdd4f679613e6eb0161673180a8f986bd3c3022848d8e35be3c0e14183c5",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "9263ad150f8b271ea6fce4e261efb273c98bec328e16595f3d9f1ad08dac2a59"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "813530d9e7739989998fee27f5f15798ec2f01772cfdbde24c04604f104a333b"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "15765b7625fa188e42fe754b261063fda86e750e431042df3ce24982739320ea"
+    },
+    {
+      "path": "sdk/ontology/actions/advanceCongregationalPhase.ts",
+      "sha256": "3ac68687cacb9b99bcdc78778298a9a127867f2fca7cae93b6ce6a80b040d42a"
+    },
+    {
+      "path": "sdk/ontology/actions/appointCongregationalGovernor.ts",
+      "sha256": "3c66ef22e19e55fd4907b4e7755b23bbfdb394beec146928a0344a261fe2cd0b"
+    },
+    {
+      "path": "sdk/ontology/actions/conductSafeguardingAssessment.ts",
+      "sha256": "bd48881a4f427616530d206370595e9c49fccca1cd720cc923a3fa25e2864261"
+    },
+    {
+      "path": "sdk/ontology/actions/intakeCongregationalMatter.ts",
+      "sha256": "743ff8ab1faa6b162c0a21193a7241f53e94dc955ecbb93683013a985c0426b4"
+    },
+    {
+      "path": "sdk/ontology/actions/issuePastoralCareReferral.ts",
+      "sha256": "9d084ffa4c8b5610ead178d6a8dbc74d602dda7d36b064af39d02aa4661db55b"
+    },
+    {
+      "path": "sdk/ontology/actions/publishDoctrinalStatement.ts",
+      "sha256": "17bf94822878cbf5a02275a0c673379c002c41c3d4ac8c940eb9a89139c594eb"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "024d7e0ff31dd374ebe2e65a2e1a9b73abfa62688694bef00d9746459b78eb21"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "01ab64d0075caa788449c1d32cf19939f6c5ba39a1796ce56234ddce63fd33df"
+    },
+    {
+      "path": "sdk/ontology/objects/CongregationalGovernor.ts",
+      "sha256": "9b5ea2a8495ade41f55ed610ea8ac8e273eedd13c80833a918aa24ea2df42973"
+    },
+    {
+      "path": "sdk/ontology/objects/CongregationalMatter.ts",
+      "sha256": "13c542ece9f19fe488cfed2ca1213bf21fcc0a0aec3ea16b3c35f43c8c5263d4"
+    },
+    {
+      "path": "sdk/ontology/objects/CongregationalPhase.ts",
+      "sha256": "ad6c9364542af7cde2b9fcc20d31208f041ad3876f3dc1bff619a9e9ab566ef9"
+    },
+    {
+      "path": "sdk/ontology/objects/DoctrinalStatement.ts",
+      "sha256": "4de84f639f95abe4e868cec347cb6d78188c692dfabc833ad4722a6c6beab1e0"
+    },
+    {
+      "path": "sdk/ontology/objects/PastoralCareReferral.ts",
+      "sha256": "0dfff7dccb0f5850c9d8e3dadc8cd63caec9c37fc942824736e5dd9821ab32a5"
+    },
+    {
+      "path": "sdk/ontology/objects/SafeguardingAssessment.ts",
+      "sha256": "9f6a6a059e3a7190654c6dfdbe1ea335be7fd425f1d149b824e9ae0fa995df10"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

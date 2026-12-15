@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-9491
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.congregationalsafeguardingops.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-9491")
+  (:iri-base "https://itonami.cloud/ns/congregational-safeguarding-ops#")
+
+  (class :congregational-safeguarding-ops/CongregationalMatter
+    (:extends [:kotoba/Resource])
+    (:implements [:congregational-safeguarding-ops/DomainGovernedArtifact])
+    (:primary-key :congregational-safeguarding-ops/matterId)
+    (:required [:congregational-safeguarding-ops/matterId :congregational-safeguarding-ops/matterTitle :congregational-safeguarding-ops/matterCategory :congregational-safeguarding-ops/intakeTimestamp :congregational-safeguarding-ops/isUrgent :congregational-safeguarding-ops/matterStatus :congregational-safeguarding-ops/governorId])
+    (:invariant "Every safeguarding finding must be linked to exactly one assessment and carry a riskLevel.")
+    (:meaning "Evidence unit within a safeguarding assessment"))
+
+  (class :congregational-safeguarding-ops/SafeguardingAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:congregational-safeguarding-ops/DomainGovernedArtifact])
+    (:primary-key :congregational-safeguarding-ops/assessmentId)
+    (:required [:congregational-safeguarding-ops/assessmentId :congregational-safeguarding-ops/riskLevel :congregational-safeguarding-ops/findingCount :congregational-safeguarding-ops/assessmentTimestamp :congregational-safeguarding-ops/isResolved :congregational-safeguarding-ops/assessorNotes :congregational-safeguarding-ops/matterId])
+    (:invariant "A matter cannot advance to a phase beyond the governor's current oversight authority.")
+    (:meaning "Policy constraint enforced by the congregational governor"))
+
+  (class :congregational-safeguarding-ops/PastoralCareReferral
+    (:extends [:kotoba/Resource])
+    (:implements [:congregational-safeguarding-ops/DomainGovernedArtifact])
+    (:primary-key :congregational-safeguarding-ops/referralId)
+    (:required [:congregational-safeguarding-ops/referralId :congregational-safeguarding-ops/referralReason :congregational-safeguarding-ops/referralTimestamp :congregational-safeguarding-ops/isAcknowledged :congregational-safeguarding-ops/followUpDate :congregational-safeguarding-ops/referralPriority :congregational-safeguarding-ops/assessmentId])
+    (:invariant "Once published, a doctrinal version is immutable; revisions require a new versionNumber.")
+    (:meaning "Immutable snapshot of a doctrinal statement at publication time"))
+
+  (class :congregational-safeguarding-ops/DoctrinalStatement
+    (:extends [:kotoba/Resource])
+    (:implements [:congregational-safeguarding-ops/DomainGovernedArtifact])
+    (:primary-key :congregational-safeguarding-ops/statementId)
+    (:required [:congregational-safeguarding-ops/statementId :congregational-safeguarding-ops/statementTitle :congregational-safeguarding-ops/publicationTimestamp :congregational-safeguarding-ops/isPublic :congregational-safeguarding-ops/versionNumber :congregational-safeguarding-ops/statementBody :congregational-safeguarding-ops/governorId])
+    (:invariant "A referral must be acknowledged within 72 hours of creation or escalate to the governor.")
+    (:meaning "Confirmation event that a pastoral care referral has been received"))
+
+  (class :congregational-safeguarding-ops/CongregationalGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:congregational-safeguarding-ops/DomainGovernedArtifact])
+    (:primary-key :congregational-safeguarding-ops/governorId)
+    (:required [:congregational-safeguarding-ops/governorId :congregational-safeguarding-ops/governorName :congregational-safeguarding-ops/governanceRole :congregational-safeguarding-ops/appointmentTimestamp :congregational-safeguarding-ops/isActive :congregational-safeguarding-ops/oversightScore])
+    (:invariant "Phase transitions must be strictly sequential; no phase may be skipped or revisited out of order.")
+    (:meaning "State change event in the congregational lifecycle"))
+
+  (class :congregational-safeguarding-ops/CongregationalPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:congregational-safeguarding-ops/DomainGovernedArtifact])
+    (:primary-key :congregational-safeguarding-ops/phaseId)
+    (:required [:congregational-safeguarding-ops/phaseId :congregational-safeguarding-ops/phaseName :congregational-safeguarding-ops/phaseOrder :congregational-safeguarding-ops/phaseTimestamp :congregational-safeguarding-ops/isCompleted :congregational-safeguarding-ops/phaseDuration :congregational-safeguarding-ops/matterId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A workflow phase in the congregational governance lifecycle tracking progression through operational stages."))
+
+  (relation :congregational-safeguarding-ops/matterHasAssessment
+    (:from :congregational-safeguarding-ops/CongregationalMatter)
+    (:to :congregational-safeguarding-ops/SafeguardingAssessment)
+    (:foreign-key :congregational-safeguarding-ops/matterId))
+
+  (relation :congregational-safeguarding-ops/assessmentTriggersReferral
+    (:from :congregational-safeguarding-ops/SafeguardingAssessment)
+    (:to :congregational-safeguarding-ops/PastoralCareReferral)
+    (:foreign-key :congregational-safeguarding-ops/assessmentId))
+
+  (relation :congregational-safeguarding-ops/governorOverseesMatter
+    (:from :congregational-safeguarding-ops/CongregationalGovernor)
+    (:to :congregational-safeguarding-ops/CongregationalMatter)
+    (:foreign-key :congregational-safeguarding-ops/governorId))
+
+  (relation :congregational-safeguarding-ops/governorPublishesStatement
+    (:from :congregational-safeguarding-ops/CongregationalGovernor)
+    (:to :congregational-safeguarding-ops/DoctrinalStatement)
+    (:foreign-key :congregational-safeguarding-ops/governorId))
+
+  (relation :congregational-safeguarding-ops/matterProgressesPhase
+    (:from :congregational-safeguarding-ops/CongregationalMatter)
+    (:to :congregational-safeguarding-ops/CongregationalPhase)
+    (:foreign-key :congregational-safeguarding-ops/matterId))
+
+  (action :congregational-safeguarding-ops/intake-congregational-matter
+    (:target :congregational-safeguarding-ops/CongregationalMatter)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new congregational matter record from an incoming request."))
+
+  (action :congregational-safeguarding-ops/conduct-safeguarding-assessment
+    (:target :congregational-safeguarding-ops/SafeguardingAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates and records a safeguarding assessment linked to a matter."))
+
+  (action :congregational-safeguarding-ops/issue-pastoral-care-referral
+    (:target :congregational-safeguarding-ops/PastoralCareReferral)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a pastoral care referral from an identified safeguarding concern."))
+
+  (action :congregational-safeguarding-ops/publish-doctrinal-statement
+    (:target :congregational-safeguarding-ops/DoctrinalStatement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publishes a finalized doctrinal statement for internal or public distribution."))
+
+  (action :congregational-safeguarding-ops/advance-congregational-phase
+    (:target :congregational-safeguarding-ops/CongregationalPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions a matter to the next phase in the congregational governance lifecycle."))
+
+  (action :congregational-safeguarding-ops/appoint-congregational-governor
+    (:target :congregational-safeguarding-ops/CongregationalGovernor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new governor appointment with governance role and oversight parameters."))
+
+)

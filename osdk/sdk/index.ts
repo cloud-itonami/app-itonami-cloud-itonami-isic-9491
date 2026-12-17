@@ -1,23 +1,16 @@
-export {
-  advanceCongregationalPhase,
-  appointCongregationalGovernor,
-  conductSafeguardingAssessment,
-  intakeCongregationalMatter,
-  issuePastoralCareReferral,
-  publishDoctrinalStatement,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  CongregationalGovernor,
-  CongregationalMatter,
-  CongregationalPhase,
-  DoctrinalStatement,
-  PastoralCareReferral,
-  SafeguardingAssessment,
+  RepositoryAnchor,
+  Isic9491ConceptNode,
+  Isic9491CrosswalkEdge,
+  Isic9491Receipt,
+  Isic9491SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

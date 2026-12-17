@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CongregationalMatter } from './CongregationalMatter.js';
+import type { Isic9491SchemeEntry } from './Isic9491SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,27 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CongregationalPhase {
+export namespace Isic9491Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCompleted'
-    | 'matterId'
-    | 'phaseDuration'
-    | 'phaseId'
-    | 'phaseName'
-    | 'phaseOrder'
-    | 'phaseTimestamp'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly matter: $SingleLinkAccessor<CongregationalMatter>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic9491SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,45 +70,39 @@ export namespace CongregationalPhase {
     /**
      *   property status: active
      *
-     *   display name: 'IsCompleted'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isCompleted: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MatterId'
+     *   display name: 'ReceiptId'
      */
-    readonly matterId: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'PhaseDuration'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly phaseDuration: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseId'
+     *   display name: 'RootCid'
      */
-    readonly phaseId: $PropType['string'];
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseName'
+     *   display name: 'SchemeEntryId'
      */
-    readonly phaseName: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseOrder'
+     *   display name: 'StorageBackend'
      */
-    readonly phaseOrder: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'PhaseTimestamp'
-     */
-    readonly phaseTimestamp: $PropType['timestamp'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace CongregationalPhase {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CongregationalPhase, CongregationalPhase.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic9491Receipt, Isic9491Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CongregationalPhase.Props = keyof CongregationalPhase.Props,
-  > = $Osdk.Instance<CongregationalPhase, OPTIONS, K>;
+    K extends keyof Isic9491Receipt.Props = keyof Isic9491Receipt.Props,
+  > = $Osdk.Instance<Isic9491Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CongregationalPhase.Props = keyof CongregationalPhase.Props,
+    K extends keyof Isic9491Receipt.Props = keyof Isic9491Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CongregationalPhase extends $ObjectTypeDefinition {
+export interface Isic9491Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CongregationalPhase';
-  primaryKeyApiName: 'phaseId';
+  apiName: 'Isic9491Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CongregationalPhase.ObjectSet;
-    props: CongregationalPhase.Props;
-    linksType: CongregationalPhase.Links;
-    strictProps: CongregationalPhase.StrictProps;
-    requiredProps: 'phaseId';
-    apiName: 'CongregationalPhase';
-    description: 'A workflow phase in the congregational governance lifecycle tracking progression through operational stages.';
-    displayName: 'Congregational Phase';
+    objectSet: Isic9491Receipt.ObjectSet;
+    props: Isic9491Receipt.Props;
+    linksType: Isic9491Receipt.Links;
+    strictProps: Isic9491Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic9491Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-9491.';
+    displayName: 'ISIC-9491 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +160,24 @@ export interface CongregationalPhase extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      matter: $ObjectMetadata.Link<CongregationalMatter, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic9491SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'phaseId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,45 +205,39 @@ export interface CongregationalPhase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCompleted'
+       *   display name: 'OntologyVerificationState'
        */
-      isCompleted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MatterId'
+       *   display name: 'ReceiptId'
        */
-      matterId: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseDuration'
+       *   display name: 'RepositoryAnchorId'
        */
-      phaseDuration: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseId'
+       *   display name: 'RootCid'
        */
-      phaseId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseName'
+       *   display name: 'SchemeEntryId'
        */
-      phaseName: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseOrder'
+       *   display name: 'StorageBackend'
        */
-      phaseOrder: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'PhaseTimestamp'
-       */
-      phaseTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface CongregationalPhase extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.CongregationalPhase';
+    rid: 'ri.Isic9491Receipt';
     status: 'ACTIVE';
-    titleProperty: 'phaseId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CongregationalPhase = {
+export const Isic9491Receipt = {
   type: 'object',
-  apiName: 'CongregationalPhase',
+  apiName: 'Isic9491Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'phaseId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CongregationalPhase',
+    rid: 'ri.Isic9491Receipt',
   },
-} satisfies CongregationalPhase & { internalDoNotUseMetadata: { rid: string } } as CongregationalPhase;
+} satisfies Isic9491Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic9491Receipt;

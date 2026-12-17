@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CongregationalMatter } from './CongregationalMatter.js';
-import type { DoctrinalStatement } from './DoctrinalStatement.js';
+import type { Isic9491ConceptNode } from './Isic9491ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,39 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CongregationalGovernor {
+export namespace Isic9491CrosswalkEdge {
   export type PropertyKeys =
-    | 'appointmentTimestamp'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
-    | 'governanceRole'
     | 'governanceStatus'
-    | 'governorId'
-    | 'governorName'
-    | 'isActive'
-    | 'oversightScore'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly oversightedMatters: CongregationalMatter.ObjectSet;
-    readonly publishedStatements: DoctrinalStatement.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic9491ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AppointmentTimestamp'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly appointmentTimestamp: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -64,39 +76,39 @@ export namespace CongregationalGovernor {
     /**
      *   property status: active
      *
-     *   display name: 'GovernanceRole'
-     */
-    readonly governanceRole: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GovernorId'
+     *   display name: 'MappingRelation'
      */
-    readonly governorId: $PropType['string'];
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GovernorName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly governorName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OversightScore'
+     *   display name: 'TargetConceptCode'
      */
-    readonly oversightScore: $PropType['double'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace CongregationalGovernor {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CongregationalGovernor, CongregationalGovernor.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic9491CrosswalkEdge, Isic9491CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CongregationalGovernor.Props = keyof CongregationalGovernor.Props,
-  > = $Osdk.Instance<CongregationalGovernor, OPTIONS, K>;
+    K extends keyof Isic9491CrosswalkEdge.Props = keyof Isic9491CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic9491CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CongregationalGovernor.Props = keyof CongregationalGovernor.Props,
+    K extends keyof Isic9491CrosswalkEdge.Props = keyof Isic9491CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CongregationalGovernor extends $ObjectTypeDefinition {
+export interface Isic9491CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CongregationalGovernor';
-  primaryKeyApiName: 'governorId';
+  apiName: 'Isic9491CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CongregationalGovernor.ObjectSet;
-    props: CongregationalGovernor.Props;
-    linksType: CongregationalGovernor.Links;
-    strictProps: CongregationalGovernor.StrictProps;
-    requiredProps: 'governorId';
-    apiName: 'CongregationalGovernor';
-    description: 'A governance actor responsible for overseeing congregational operations and policy compliance.';
-    displayName: 'Congregational Governor';
+    objectSet: Isic9491CrosswalkEdge.ObjectSet;
+    props: Isic9491CrosswalkEdge.Props;
+    linksType: Isic9491CrosswalkEdge.Links;
+    strictProps: Isic9491CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic9491CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-9491 concepts to external registries.';
+    displayName: 'ISIC-9491 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,31 +160,42 @@ export interface CongregationalGovernor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      oversightedMatters: $ObjectMetadata.Link<CongregationalMatter, true>;
-      publishedStatements: $ObjectMetadata.Link<DoctrinalStatement, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic9491ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'governorId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AppointmentTimestamp'
+       *   display name: 'CanonicalTargetId'
        */
-      appointmentTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,39 +211,39 @@ export interface CongregationalGovernor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernanceRole'
-       */
-      governanceRole: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GovernorId'
+       *   display name: 'MappingRelation'
        */
-      governorId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GovernorName'
+       *   display name: 'OntologyVerificationState'
        */
-      governorName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'RepositoryAnchorId'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OversightScore'
+       *   display name: 'TargetConceptCode'
        */
-      oversightScore: $PropertyDef<'double', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface CongregationalGovernor extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CongregationalGovernor';
+    rid: 'ri.Isic9491CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'governorId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CongregationalGovernor = {
+export const Isic9491CrosswalkEdge = {
   type: 'object',
-  apiName: 'CongregationalGovernor',
+  apiName: 'Isic9491CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'governorId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CongregationalGovernor',
+    rid: 'ri.Isic9491CrosswalkEdge',
   },
-} satisfies CongregationalGovernor & { internalDoNotUseMetadata: { rid: string } } as CongregationalGovernor;
+} satisfies Isic9491CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic9491CrosswalkEdge;
